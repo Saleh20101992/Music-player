@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مشغل الموسيقى</title>
+<meta name="claude:search" content="مشغل موسيقى عربي بتصميم Dark Premium أسود فحمي وبنفسجي. يمكن إضافة أغاني من الجهاز، وفي الإعدادات قسم Themes مع ثيمات جاهزة وثيم مخصص ومعاينة قبل التطبيق. يشبه تطبيقات Spotify وApple Music.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#121214;--surface:#1d1d22;--accent:#9b5cff;--text:#f2f0f7;--muted:color-mix(in srgb,var(--text) 55%,transparent);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);max-width:520px;margin:auto;min-height:100vh;transition:background .3s,color .3s}
+.screen{display:none;padding:18px 18px 150px}.screen.on{display:block}
+h1{font-size:22px}h2{font-size:16px;margin:18px 0 10px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.card{background:var(--surface);border-radius:20px;padding:16px;transition:background .3s}
+.hero{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 35%,var(--bg)));border-radius:24px;padding:20px;margin-top:16px;color:#fff;display:flex;gap:14px;align-items:center}
+.art{width:84px;height:84px;border-radius:18px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:38px;flex:none}
+.hero b{font-size:18px;display:block}.hero small{opacity:.85}
+.row{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;cursor:pointer}
+.row.cur{background:var(--surface)}.row .n{width:42px;height:42px;border-radius:12px;background:var(--surface);display:grid;place-items:center;color:var(--accent);flex:none}
+.row.cur .n{background:var(--accent);color:#fff}.row small{color:var(--muted)}
+button{border:0;background:none;color:var(--text);font-size:22px;cursor:pointer}
+.btn{background:var(--accent);color:#fff;border-radius:14px;padding:12px 18px;font-size:15px;font-weight:600}
+.btn.ghost{background:var(--surface);color:var(--text)}
+.mini{position:fixed;bottom:calc(66px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:496px;background:var(--surface);border-radius:20px;padding:10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:background .3s}
+.mini .l{display:flex;align-items:center;gap:10px}.mini .t{flex:1;min-width:0}.mini .t b,.mini .t small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:4px;background:color-mix(in srgb,var(--text) 15%,transparent);border-radius:4px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--accent)}
+.play{width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;font-size:18px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;display:flex;background:var(--surface);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));transition:background .3s}
+nav button{flex:1;font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:2px;align-items:center}nav button span{font-size:20px}nav button.on{color:var(--accent)}
+.themes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.th{border-radius:16px;padding:10px;background:var(--surface);border:2px solid transparent;cursor:pointer;text-align:center;font-size:13px}
+.th.sel{border-color:var(--accent)}.sw{height:38px;border-radius:10px;margin-bottom:6px;display:flex;overflow:hidden}.sw i{flex:1}
+.pv{border-radius:20px;padding:14px;margin-top:10px;border:1px solid rgba(128,128,128,.3)}
+.pv .h{border-radius:14px;padding:12px;font-weight:700;margin-bottom:8px}.pv .r{border-radius:12px;padding:10px;margin-bottom:6px;font-size:14px}
+.pv .b{display:inline-block;padding:8px 16px;border-radius:12px;font-size:13px;font-weight:600}
+.pk{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.pk label{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.pk input{width:100%;height:42px;border:0;border-radius:10px;background:none;padding:0}
+</style>
+</head>
+<body>
+<section id="home" class="screen on">
+ <div class="top"><div><small style="color:var(--muted)">مساء الخير 👋</small><h1>مشغل الموسيقى</h1></div><button onclick="go('settings')">⚙️</button></div>
+ <div class="hero"><div class="art">🎧</div><div><b id="hT">—</b><small id="hA">—</small><br><button class="btn" style="background:#fff;color:#222;margin-top:10px;padding:8px 18px" onclick="toggle()">▶ تشغيل</button></div></div>
+ <h2>قائمة التشغيل</h2><div id="list"></div>
+ <label class="btn ghost" style="display:block;text-align:center;margin-top:12px">➕ إضافة أغاني من الجهاز<input type="file" accept="audio/*" multiple hidden onchange="addFiles(this.files)"></label>
+</section>
+
+<section id="settings" class="screen">
+ <div class="top"><h1>الإعدادات</h1><button onclick="go('home')">✕</button></div>
+ <h2>🎨 Themes</h2>
+ <div class="themes" id="themes"></div>
+ <h2>معاينة الثيم</h2>
+ <div class="pv" id="pv"></div>
+ <div style="display:flex;gap:10px;margin-top:12px"><button class="btn" style="flex:1" onclick="applyT()">تطبيق الثيم</button><button class="btn ghost" onclick="cancelT()">إلغاء</button></div>
+ <h2>Custom Theme</h2>
+ <div class="card"><small style="color:var(--muted)">اختر ألوانك وستظهر المعاينة فوراً، ثم اضغط تطبيق.</small>
+ <div class="pk">
+  <label>الخلفية<input type="color" id="c_bg"></label><label>البطاقات<input type="color" id="c_surface"></label>
+  <label>لون التمييز<input type="color" id="c_accent"></label><label>النص<input type="color" id="c_text"></label></div></div>
+</section>
+
+<div class="mini" id="mini"><div class="l"><div class="art" style="width:44px;height:44px;font-size:20px;border-radius:12px;background:var(--accent)">🎵</div><div class="t"><b id="mT">—</b><small id="mA" style="color:var(--muted)">—</small></div><button onclick="prev()">⏮</button><button class="play" id="pb" onclick="toggle()">▶</button><button onclick="next()">⏭</button></div><div class="bar"><i id="pr"></i></div></div>
+<nav><button id="n1" class="on" onclick="go('home')"><span>🏠</span>الرئيسية</button><button id="n2" onclick="go('settings')"><span>⚙️</span>الإعدادات</button></nav>
+<audio id="au"></audio>
+
+<script>
+const THEMES=[
+{n:"Dark Purple",bg:"#121214",surface:"#1d1d22",accent:"#9b5cff",text:"#f2f0f7"},
+{n:"Ocean Blue",bg:"#0b1420",surface:"#14233a",accent:"#3b9cff",text:"#eaf3ff"},
+{n:"Emerald",bg:"#0c1512",surface:"#15241f",accent:"#2ed3a0",text:"#e9f8f2"},
+{n:"Sunset",bg:"#181210",surface:"#271c17",accent:"#ff7a3d",text:"#fff1e8"},
+{n:"Rose",bg:"#1a1015",surface:"#2a1822",accent:"#ff4d8d",text:"#ffeaf2"},
+{n:"Light",bg:"#f6f4fb",surface:"#ffffff",accent:"#7a3cff",text:"#1d1b24"}];
+const root=document.documentElement;
+let cur={...THEMES[0]},pending={...THEMES[0]};
+const $=id=>document.getElementById(id);
+function setVars(t){for(const k of["bg","surface","accent","text"])root.style.setProperty("--"+k,t[k]);}
+function save(){try{localStorage.setItem("theme",JSON.stringify(cur))}catch(e){}}
+try{const s=JSON.parse(localStorage.getItem("theme"));if(s&&s.bg){cur=s;pending={...s}}}catch(e){}
+setVars(cur);
+function renderThemes(){
+ $("themes").innerHTML=THEMES.map((t,i)=>`<div class="th ${t.n==pending.n?'sel':''}" onclick="pick(${i})"><div class="sw"><i style="background:${t.bg}"></i><i style="background:${t.surface}"></i><i style="background:${t.accent}"></i></div>${t.n}${t.n=="Dark Purple"?" ★":""}</div>`).join("");
+ for(const k of["bg","surface","accent","text"])$("c_"+k).value=pending[k];
+ $("pv").innerHTML=`<div class="h" style="background:${pending.accent};color:#fff">🎧 ${pending.n||"Custom"}</div><div class="r" style="background:${pending.surface};color:${pending.text}">🎵 اسم الأغنية — الفنان</div><div class="r" style="background:${pending.surface};color:${pending.text}">🎵 أغنية أخرى — فنان</div><span class="b" style="background:${pending.accent};color:#fff">▶ تشغيل</span>`;
+ $("pv").style.background=pending.bg;
+}
+function pick(i){pending={...THEMES[i]};renderThemes()}
+["bg","surface","accent","text"].forEach(k=>$("c_"+k).addEventListener("input",e=>{pending[k]=e.target.value;pending.n="Custom";renderThemes()}));
+function applyT(){cur={...pending};setVars(cur);save()}
+function cancelT(){pending={...cur};renderThemes()}
+function go(s){document.querySelectorAll(".screen").forEach(e=>e.classList.toggle("on",e.id==s));$("n1").classList.toggle("on",s=="home");$("n2").classList.toggle("on",s=="settings");if(s=="settings"){pending={...cur};renderThemes()}scrollTo(0,0)}
+
+let tracks=[{t:"ليالي بنفسجية",a:"عزف تجريبي",d:215},{t:"هدوء الليل",a:"عزف تجريبي",d:187},{t:"موجة",a:"عزف تجريبي",d:240},{t:"نبض المدينة",a:"عزف تجريبي",d:198}];
+let idx=0,playing=false,pos=0,timer;const au=$("au");
+function fmt(s){return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0")}
+function render(){
+ $("list").innerHTML=tracks.map((x,i)=>`<div class="row ${i==idx?'cur':''}" onclick="play(${i})"><div class="n">${i==idx&&playing?'♪':i+1}</div><div style="flex:1"><b>${x.t}</b><br><small>${x.a}</small></div><small>${x.d?fmt(x.d):''}</small></div>`).join("");
+ const x=tracks[idx];["hT","mT"].forEach(i=>$(i).textContent=x.t);["hA","mA"].forEach(i=>$(i).textContent=x.a);$("pb").textContent=playing?"⏸":"▶";
+}
+function play(i){idx=i;pos=0;if(tracks[i].src){au.src=tracks[i].src;au.play()}else au.removeAttribute("src");playing=true;tick();render()}
+function toggle(){playing=!playing;if(tracks[idx].src){playing?au.play():au.pause()}if(playing)tick();render()}
+function next(){play((idx+1)%tracks.length)}function prev(){play((idx-1+tracks.length)%tracks.length)}
+function tick(){clearInterval(timer);timer=setInterval(()=>{if(!playing)return;const x=tracks[idx];if(x.src){pos=au.currentTime}else pos+=.5;const d=x.src?(au.duration||1):x.d;$("pr").style.width=Math.min(100,pos/d*100)+"%";if(pos>=d)next()},500)}
+function addFiles(f){[...f].forEach(file=>tracks.push({t:file.name.replace(/\.[^.]+$/,""),a:"من جهازك",d:0,src:URL.createObjectURL(file)}));render()}
+au.addEventListener("ended",next);
+render();
+</script>
+</body>
+</html>
